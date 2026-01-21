@@ -1,6 +1,13 @@
 # Specify the base image
 FROM python:3.11.10-slim-bookworm
 
+# Install system dependencies for OpenCV
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    libgl1 \
+    libglib2.0-0 \
+    libxcb1 \
+    && rm -rf /var/lib/apt/lists/*
+
 # Set the working directory inside the container
 WORKDIR /canine_classifier
 
